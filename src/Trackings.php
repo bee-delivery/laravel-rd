@@ -153,10 +153,12 @@ class Trackings
         return ['tracinkg' => $this->tracking($data), 'data' => $data];
     }
 
-    public function collectedByTheCarrier()
+    // MessageComments chega pronto do chamador (data/hora + indicador de pincode, doc RD seção 10);
+    // sem valor, vai só a data/hora UTC
+    public function collectedByTheCarrier(?string $messageComments = null)
     {
         $messageData = [
-            'MessageComments' => now('UTC')->toDateTimeLocalString(),
+            'MessageComments' => $messageComments ?? now('UTC')->toDateTimeLocalString(),
             'MessageName' => 'Coletado pela transportadora',
             'MessageType' => $this::MT_COLLECTED_BY_THE_CARRIER,
             'StopSeq' => $this::STQ_COLLECTED_BY_THE_CARRIER,
